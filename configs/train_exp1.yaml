@@ -1,0 +1,13 @@
+# Exp1: 案 A（素の U-Net）、主線のみ、L1 損失 … パイプライン全体が動くかの確認
+exp_name: exp1_unet_l1
+seed: 42
+data:
+  use_aux: false          # → model.out_ch=1 になる
+model:
+  type: unet
+loss:
+  main: {type: l1}
+train:
+  batch_size: 16
+  lr: 1.0e-3
+  iters: 20000

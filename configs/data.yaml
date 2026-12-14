@@ -1,0 +1,46 @@
+# オフライン生成（tools/*.py）のパラメータ
+seed: 0
+root: data
+
+split:
+  raw_dir: data/raw            # Kaggle を展開した場所（train/ val/ を含む）
+  sketch_side: auto            # left | right | auto（彩度の低い側をスケッチとみなす）
+  val_ratio: 0.05              # 配布 train → 学習:検証 = 95:5
+  normalize:
+    white_percentile: 50       # この分位点を紙の白とみなす（背景が過半数の前提）
+    white_min: 180             # 白点の下限（これより暗い白点は使わない）
+    black_percentile: 2        # 線画素（< ink_thresh）のこの分位点を黒点とする
+    black_max: 120             # 黒点の上限（薄い線をどこまで濃くするか）
+    ink_thresh: 200            # 線画素とみなす閾値（正規化前）
+    gamma: 1.0                 # >1 で中間調を濃く
+    bg_clean: 245              # 正規化後にこれ以上明るい画素は 255 にする
+  filter:
+    line_thresh: 200           # 正規化後 < この値を「線の画素」とする
+    min_line_ratio: 0.01       # 線の画素の割合がこれ未満 → 白紙として除外
+    dark_thresh: 80            # ベタ判定用の暗い画素の閾値
+    fill_kernel: 7             # この大きさのオープニングで細線を消し、残る暗部をベタとみなす
+    max_fill_ratio: 0.02       # ベタの割合がこれを超える → 除外
+
+aux:
+  n_variants: [2, 4]           # 1 枚の線画あたりのラフ数（v0〜v3）
+  p_zero: 0.2                  # 補助線 0 本の割合
+  n_strokes: [1, 5]            # 0 本でない場合の本数
+  type_weights:                # 補助線の種類の出現比
+    cross: 1.0
+    ellipse: 1.0
+    axis: 0.8
+    hesitation: 1.2
+    hatching: 0.6
+  darkness: [0.35, 0.8]        # 補助線の濃さ（1=主線と同じ黒）
+  thickness: [1, 2]            # 線幅 px（主線より細め）
+  jitter_px: 1.0               # 手ぶれ（px）
+  mask_thresh: 0.15            # 補助線レイヤーの濃さ > これ をマスク=1 とする
+
+rough:
+  backend: pencil              # pencil（Simo-Serra の鉛筆モデル）| procedural（自作劣化のみ）
+  models_dir: models
+  pencil_models: [model_pencil1.t7, model_pencil2.t7]
+  scales: [0.75, 1.0, 1.25]
+  aux_fade: [0.35, 0.7]        # 鉛筆化した補助線の濃さ倍率
+  fp16: true                   # 鉛筆モデルを半精度で回す（GPU のみ）
+  procedural_after_pencil: 0.0 # 鉛筆ラフにさらに自作劣化をかける確率

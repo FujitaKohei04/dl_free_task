@@ -1,0 +1,46 @@
+# Exp5: 最良構成で 2ch 出力（主線 + 補助線）… 新規性の部分
+exp_name: exp5_unet_aux
+seed: 42
+
+data:
+  root: data
+  crop: 256
+  use_aux: true
+  rough_variants: [v0, v1, v2, v3]
+  augment:
+    hflip: 0.5
+    rotate_deg: 5
+    scale: [0.9, 1.1]
+    elastic_max_px: 3
+    intensity: [0.6, 1.0]
+    blur_sigma: [0.0, 1.0]
+    jpeg_quality: [60, 95]
+
+model:
+  type: unet            # unet | smp_unet
+  encoder: null         # 例: resnet34（smp_unet の場合）
+  in_ch: 1
+  out_ch: 2
+  full_res_skip: true
+
+loss:
+  main: {type: bce_dice, bce: 1.0, dice: 1.0, line_weight_alpha: 6, dilate_r: 1}
+  aux_weight: 0.5
+  gan_weight: 0.0
+
+train:
+  batch_size: 16
+  amp: true
+  lr: 1.0e-3
+  lr_encoder: 1.0e-4
+  weight_decay: 1.0e-4
+  iters: 60000
+  warmup: 1000
+  freeze_encoder_iters: 2000
+  log_every: 100
+  sample_every: 1000
+  ckpt_every: 5000
+
+eval:
+  tau_px: 2
+  threshold: 0.5

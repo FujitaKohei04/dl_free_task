@@ -1,0 +1,19 @@
+# Exp4: Exp2 / Exp3 の良い方に PatchGAN を追加（ここでは Exp2 の構成。Exp3 が良ければ model を差し替える）
+# 最初の 20k iter は GAN なし → 以降に判別器を加える
+exp_name: exp4_unet_gan
+seed: 42
+data:
+  use_aux: false
+model:
+  type: unet
+loss:
+  main: {type: bce_dice, bce: 1.0, dice: 1.0, line_weight_alpha: 6, dilate_r: 1}
+  gan_weight: 0.02
+  gan_type: lsgan
+  gan_start_iter: 20000
+  d_norm: spectral
+train:
+  batch_size: 16
+  lr: 1.0e-3
+  lr_d: 2.0e-4
+  iters: 40000

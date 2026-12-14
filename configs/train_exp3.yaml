@@ -1,0 +1,19 @@
+# Exp3: 案 B（事前学習エンコーダ ResNet34 + 入力解像度の浅いブロック）、Exp2 と同条件
+exp_name: exp3_smp_r34
+seed: 42
+data:
+  use_aux: false
+model:
+  type: smp_unet
+  encoder: resnet34       # 軽量化するなら mobilenet_v2
+  encoder_weights: imagenet
+  full_res_skip: true
+loss:
+  main: {type: bce_dice, bce: 1.0, dice: 1.0, line_weight_alpha: 6, dilate_r: 1}
+train:
+  batch_size: 16
+  lr: 1.0e-3
+  lr_encoder: 1.0e-4
+  freeze_encoder_iters: 2000
+  freeze_bn: false        # バッチが小さい（<=8）なら true
+  iters: 20000

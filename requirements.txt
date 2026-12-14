@@ -1,0 +1,7 @@
+# torch / torchvision は CUDA に合わせて別に入れる（README 参照）
+numpy
+opencv-python-headless
+pyyaml
+torchfile                       # Simo-Serra の .t7 読み込み
+segmentation-models-pytorch>=0.3  # Exp3（案 B）のみ。動作確認は 0.6.0
+tensorboard

@@ -1,0 +1,12 @@
+# データ・モデル・出力は再配布しないので Git に入れない
+data/
+models/
+outputs/
+eval/
+*.t7
+*.pth
+*.pt
+__pycache__/
+*.pyc
+.venv/
+env_report.txt

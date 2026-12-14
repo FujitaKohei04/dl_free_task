@@ -1,0 +1,13 @@
+# Exp2: 案 A、主線のみ、重み付き BCE + Dice … 損失の変更でぼやけが減るか
+exp_name: exp2_unet_bcedice
+seed: 42
+data:
+  use_aux: false
+model:
+  type: unet
+loss:
+  main: {type: bce_dice, bce: 1.0, dice: 1.0, line_weight_alpha: 6, dilate_r: 1}
+train:
+  batch_size: 16
+  lr: 1.0e-3
+  iters: 20000
